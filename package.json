@@ -1,0 +1,24 @@
+{
+  "name": "namaste-react",
+  "version": "1.0.0",
+  "description": "this is Namasate-React App from kartik kamble ",
+  "keywords": [],
+  "homepage": "https://github.com/kartikkamble481/Namaste-React#readme",
+  "bugs": {
+    "url": "https://github.com/kartikkamble481/Namaste-React/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kartikkamble481/Namaste-React.git"
+  },
+  "license": "ISC",
+  "author": "kartik kamble",
+  "type": "commonjs",
+  "main": "App.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "dependencies": {
+    "parcel": "^2.16.4"
+  }
+}
