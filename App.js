@@ -1,52 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-// const heading = React.createElement(
-//   "h1",
-//   { id: "heading" },
-//   "Namaste React "
-// );
 
-// console.log(heading);
-
-// JSX using react code 
-
-// jsx (transpiled beore it reaches the js ) - PARCEl - Babel 
-
-// jsx => Babel tranpiles it to React.createElement => ReactElement - (js object) => HTMLElement(render)
-
-
-// const jsxHeading = <h1 className="heading">Namaste React using JSX 🚀</h1>
-
-
-
-
-// const HeadingComponent = () => {
-// return <h1 className="heading">Namaste React using functional component 🚀</h1>
-// };
-
-// const Title =  () => (
-//   <h1 className="heading">Namaste React 🚀</h1>
-// );
-
-// const number = 1000;
-
-
-
-
-// const NastedComponent = () => {
-//   return <div className="nasted-component">
-//     <Title />
-//     {number}
-//     <h1 className="headding">Namaste React using JSX 🚀</h1>
-//     <h2 className="heading2">Namaste React using nested components</h2>
-//   </div>;
-// };
-
-// root.render(<NastedComponent />); 
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
- root.render(jsxHeading);
+
 
 /*  
 COMPONENTS 
@@ -58,6 +16,11 @@ COMPONENTS
   - search 
   -Restaurant container
   - Reastaurant card
+    - food image
+    - restaurant name
+    - cuisine
+    - rating
+    - delivery time
 * footer
   - copyright
   - links
@@ -66,10 +29,74 @@ COMPONENTS
   - contact info
 */
 
-const App = () => {
+const Header = () => {
   return (
-    <div className="App">
-      
+    <div className="header-container">
+      <div className="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa8t8lPXKvaImEJC0j1V6FkdBnESHHS_DqAfTCk-5hiw5MXlOscuCKuXM&s=10" alt="Logo" />
+      </div>
+      <div className="nav-items">
+        <ul>
+          <li>Home</li>
+          <li>About Us</li>
+          <li>Contact Us</li>
+        </ul>
+      </div>
     </div>
   );
 }
+
+const ResContainer = () => {
+  return (
+    <>
+        <h2 className="search">Search</h2>
+    <div className="rescontainer">  
+    
+        <ResCard />
+         <ResCard />
+          <ResCard />
+           <ResCard />
+            <ResCard />
+             <ResCard />
+              <ResCard />
+               <ResCard />
+                <ResCard />
+                 <ResCard />
+                  <ResCard />
+                   <ResCard />
+
+    </div>
+    </>
+  )
+}
+
+const ResCard = () => {
+  return (
+    <div className="rescard"> 
+      <img className="res-logo"style={{width: "100%", height: "150px"}}
+       src="https://ministryofcurry.com/wp-content/uploads/2024/06/chicken-biryani-5.jpg" alt="Restaurant Logo" />
+
+       <h3 className="res-name">Meghana Restaurant</h3>
+       <h4 className="res-cuisine">Cuisine</h4>
+       <h4 className="res-rating">4.4  ⭐</h4>
+       <h4 className="res-delivery-time">30-45 mins</h4>
+    </div>
+  )
+}
+
+
+
+
+
+const Applayout = () => {
+  return (
+    <div className="app">
+      <Header />
+      <ResContainer />
+    </div>
+  );
+}
+
+             
+ root.render(<Applayout />);
+ 
