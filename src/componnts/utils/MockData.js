@@ -1,11 +1,3 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-
-const root = ReactDOM.createRoot(document.getElementById("root"));
-
-const FALLBACK_IMAGE =
-  "https://ministryofcurry.com/wp-content/uploads/2024/06/chicken-biryani-5.jpg";
-
 const restaurants = [
   {
     id: "101",
@@ -227,82 +219,7 @@ const restaurants = [
     imageUrl:
       "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
   },
+  
 ];
 
-const Header = () => {
-  return (
-    <div className="header-container">
-      <div className="logo">
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa8t8lPXKvaImEJC0j1V6FkdBnESHHS_DqAfTCk-5hiw5MXlOscuCKuXM&s=10"
-          alt="Logo"
-        />
-      </div>
-      <div className="nav-items">
-        <ul>
-          <li>Home</li>
-          <li>About Us</li>
-          <li>Contact Us</li>
-        </ul>
-      </div>
-    </div>
-  );
-};
-
-const ResCard = ({ resData }) => {
-  const {
-    name,
-    cuisines,
-    rating,
-    costForTwo,
-    currency,
-    deliveryTimeMins,
-    imageUrl,
-  } = resData;
-
-  return (
-    <div className="rescard">
-      <img
-        className="res-logo"
-        style={{ width: "100%", height: "150px", objectFit: "cover" }}
-        src={imageUrl || FALLBACK_IMAGE}
-        alt={name}
-        onError={(e) => {
-          e.currentTarget.src = FALLBACK_IMAGE;
-        }}
-      />
-      <h3 className="res-name">{name}</h3>
-      <p className="res-cuisine">{cuisines.join(", ")}</p>
-      <p className="res-rating">★ {rating}</p>
-      <p className="res-cost">
-        {currency}
-        {costForTwo} FOR TWO
-      </p>
-      <p className="res-time">{deliveryTimeMins} mins</p>
-    </div>
-  );
-};
-
-const ResContainer = () => {
-  return (
-    <>
-      <h2 className="search">Search</h2>
-      <div className="rescontainer">
-        {restaurants.map((restaurant) => (
-          <ResCard key={restaurant.id} resData={restaurant} />
-        ))}
-      </div>
-    </>
-  );
-};
-
-const Applayout = () => {
-  return (
-    <div className="app">
-      <Header />
-      <ResContainer />
-    </div>
-  );
-};
-
-root.render(<Applayout />);
+export default restaurants;
